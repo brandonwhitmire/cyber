@@ -1,5 +1,5 @@
 +++
-title = "PostgreSQL: TCP 5432"
+title = "🌐 PostgreSQL: TCP 5432"
 +++
 
 `Database > Schema (usually 'public') > Table > Column > Value`
