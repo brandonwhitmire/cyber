@@ -94,18 +94,18 @@ $HOME/go/bin/katana -output katana_crawl.txt -depth 5 -u http://<TARGET>
 - Older websites:
     - `/usr/share/wordlists/seclists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt`
 
-**NOTE: watch the SECURE in http`S`**
-
-Sometimes `feroxbuster` has issues with `https` and DNS resolution... [see fix here]({{% ref "troubleshooting.md#manual-dns-server" %}})
+**NOTE: watch the SECURE in http`S`** -- sometimes has issues with `https` and DNS resolution... [see fix here]({{% ref "troubleshooting.md#manual-dns-server" %}})
 
 ```bash
 # Directory Bruteforce
 feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_common --scan-dir-listings --insecure --redirects -u http://<TARGET>
 
-# Bruteforce w/ File Extensions
-# LIN:  -x php,html,htm,txt,bak,zip,xml,json,js,sh,py,config
-# WIN:  -x asp,aspx,ashx,asmx,html,htm,txt,bak,zip,xml,json,js,config,cs
-feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_extensions --scan-dir-listings --insecure --redirects -u http://<TARGET> -x <EXTENSIONS>
+### Bruteforce w/ File Extensions
+# LINUX
+feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_extensions --scan-dir-listings --insecure --redirects -x php,html,htm,txt,bak,zip,xml,json,js,sh,py,config -u http://<TARGET>
+
+# WIN:
+feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_extensions --scan-dir-listings --insecure --redirects -x asp,aspx,ashx,asmx,html,htm,txt,bak,zip,xml,json,js,config,cs -u http://<TARGET>
 ```
 
 ## URL Encoding

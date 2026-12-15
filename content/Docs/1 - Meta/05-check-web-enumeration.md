@@ -10,29 +10,18 @@ title = "05 - Check - Web Enumeration"
 
 2. [ ] Fingerprint server technology and check for known CVEs.
     - [Web Technology Fingerprinting]({{% ref "http.md#basic-enumeration" %}})
-    - Known CVE for detected version: 
-        - Search [ExploitDB](https://www.exploit-db.com/) or GitHub for service exploits with the discovered version
-        - Use `searchsploit` locally
-        - Search Google for `<Service> <Version> Exploit GitHub`
-        - [Search Metasploit for service exploits with the discovered version]({{% ref "metasploit.md" %}})
 
 3. [ ] Look in [`robots.txt` or `sitemap.xml` for hidden endpoints]({{% ref "http.md#basic-enumeration" %}}).
 
 4. [ ] [Crawl the webpage for all links]({{% ref "http.md#crawling" %}})
 
-5. [ ] Run directory brute force.
-    - [First fuzz for file extensions]({{% ref "ffuf.md#find-file-extension" %}})
-    - [When web technology used (e.g. PHP)  is known, fuzz for directories and other pages (with extension appended)]({{% ref "ffuf.md#search-file-extensions" %}})
-    - [Directory Brute-Forcing]({{% ref "http.md#directory-brute-forcing" %}})
+5. [ ] [`feroxbuster`: Dir & File Brute-Forcing]({{% ref "http.md#directory-brute-forcing" %}}) & [`ffuf` file extensions]({{% ref "ffuf.md#find-file-extension" %}})
 
-6. [ ] Run vhost brute force discovery (**run multiple wordlists**).
-    - [vHost Brute Force]({{% ref "ffuf.md#vhost-brute-force" %}})
+6. [ ] Run [vHost Brute Force]({{% ref "ffuf.md#vhost-brute-force" %}}) (**run multiple wordlists**).
 
-7. [ ] Fuzz for hidden GET/POST parameters on discovered endpoints.
-    - [Parameter Fuzzing]({{% ref "ffuf.md#parameter-fuzzing" %}})
+7. [ ] Fuzz for hidden GET/POST [Parameter Fuzzing]({{% ref "ffuf.md#parameter-fuzzing" %}}) on discovered endpoints.
 
-8. [ ] Look for comments in HTML for sensitive information.
-    - Check all crawled and discovered pages (EyeWitness)
+8. [ ] Look for **comments** in HTML for sensitive information.
 
 9. [ ] Capture server errors (e.g. 500, 403) that might leak tech stack info.
 
@@ -43,8 +32,6 @@ title = "05 - Check - Web Enumeration"
     - [Drupal Enumeration]({{% ref "common-web-applications.md#drupal" %}})
     - [Tomcat Enumeration]({{% ref "common-web-applications.md#tomcat" %}})
     - [Jenkins Enumeration]({{% ref "common-web-applications.md#jenkins" %}})
-    - IIS Tilde Enumeration
-    - Other
 
 ## By Finding on Webpage
 

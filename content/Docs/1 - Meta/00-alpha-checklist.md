@@ -14,6 +14,8 @@ title = "00 - Alpha Checklists"
 
 - CPTS: https://www.notion.so/HTB-CPTS-Notes-darkness215-3164aa3a9bdc80f198a3d00b1657baec
 
+- Trigger-based event reporting: https://www.brunorochamoura.com/posts/cpts-report/#triggers
+
 ## Modern References
 
 | Resource                                                                                             | Notes                                     |
