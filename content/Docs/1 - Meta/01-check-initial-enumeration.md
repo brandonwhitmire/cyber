@@ -48,7 +48,7 @@ sudo bash -c "echo \"alias penelope='penelope --oscp-safe'\" >> /root/.zshrc"
 
 ### Active Recon
 
-1. [ ] [Responder in Analyze mode]({{% ref "protocol-poisoners.md" %}}) to passively capture hashes and hosts
+1. [ ] [Responder in Analyze mode]({{% ref "protocol-poisoners.md#passive" %}}) to passively capture hashes and hosts
 
 2. [ ] Host Discovery
     - [`nxc smb` or `nxc ssh` quick sweep (no creds)]({{% ref "netexec.md#basic-enumeration" %}})

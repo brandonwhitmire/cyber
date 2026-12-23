@@ -8,24 +8,21 @@ title = "05 - Check - Web Enumeration"
 
 1. [ ] Add domain to `/etc/hosts` file and [`EyeWitness` all pages from `nmap` results]({{% ref "common-web-applications.md#eyewitness" %}})
 
-2. [ ] Fingerprint server technology and check for known CVEs.
-    - [Web Technology Fingerprinting]({{% ref "http.md#basic-enumeration" %}})
+2. [ ] Fingerprint server technology and check for known CVEs, [`robots.txt` or `sitemap.xml` for hidden endpoints]({{% ref "http.md#basic-enumeration" %}})
 
-3. [ ] Look in [`robots.txt` or `sitemap.xml` for hidden endpoints]({{% ref "http.md#basic-enumeration" %}}).
+3. [ ] [Crawl the webpage for all links]({{% ref "http.md#crawling" %}})
 
-4. [ ] [Crawl the webpage for all links]({{% ref "http.md#crawling" %}})
+4. [ ] [`feroxbuster`: Dir & File Brute-Forcing]({{% ref "http.md#directory-brute-forcing" %}}) & [`ffuf` file extensions]({{% ref "ffuf.md#find-file-extension" %}})
 
-5. [ ] [`feroxbuster`: Dir & File Brute-Forcing]({{% ref "http.md#directory-brute-forcing" %}}) & [`ffuf` file extensions]({{% ref "ffuf.md#find-file-extension" %}})
+5. [ ] Run [vHost Brute Force]({{% ref "ffuf.md#vhost-brute-force" %}}) (**run multiple wordlists**).
 
-6. [ ] Run [vHost Brute Force]({{% ref "ffuf.md#vhost-brute-force" %}}) (**run multiple wordlists**).
+6. [ ] Fuzz for hidden GET/POST [Parameter Fuzzing]({{% ref "ffuf.md#parameter-fuzzing" %}}) on discovered endpoints.
 
-7. [ ] Fuzz for hidden GET/POST [Parameter Fuzzing]({{% ref "ffuf.md#parameter-fuzzing" %}}) on discovered endpoints.
+7. [ ] Look for **comments** in HTML for sensitive information.
 
-8. [ ] Look for **comments** in HTML for sensitive information.
+8. [ ] Capture server errors (e.g. 500, 403) that might leak tech stack info.
 
-9. [ ] Capture server errors (e.g. 500, 403) that might leak tech stack info.
-
-10. [ ] Look for web service versions on discovered pages (Jenkins, WP, blog platforms, etc.). Use enumeration techniques depending on the technology.
+9. [ ] Look for web service versions on discovered pages (Jenkins, WP, blog platforms, etc.). Use enumeration techniques depending on the technology.
     - Look for CMS or app-specific files (`wp-content`, `.git/`, etc.)
     - [WordPress Enumeration]({{% ref "common-web-applications.md#wordpress" %}})
     - [Joomla Enumeration]({{% ref "common-web-applications.md#joomla" %}})
@@ -37,7 +34,7 @@ title = "05 - Check - Web Enumeration"
 
 ### Login Form
 
-- [ ] Try default credentials first -- [Default Credential Lists]({{% ref "online-credentials-attacks.md#default-creds" %}})
+- [ ] Try [Default Credential Lists]({{% ref "online-credentials-attacks.md#default-creds" %}})
 - [ ] [Test for SQL injection auth bypass]({{% ref "sql-injection.md" %}})
 - [ ] [Brute force with Hydra if lockout policy permits]({{% ref "online-credentials-attacks.md#brute-force-hydra" %}})
 
