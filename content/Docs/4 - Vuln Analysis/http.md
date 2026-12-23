@@ -58,14 +58,12 @@ title = "🌐 HTTP: TCP 80/443"
 ## Basic Enumeration
 
 ```bash
-# WAF detection
-wafw00f http://<TARGET>
-
 # Headers
 curl -skLIio- http://<TARGET>
 
 # Passive recon
-curl -skLI http://<TARGET>/{sitemap.xml,robots.txt}
+curl -skL http://<TARGET>/sitemap.xml
+curl -skL http://<TARGET>/robots.txt
 
 # Enum web server + version + OS + frameworks + libraries
 whatweb --log-brief=whatweb_scan.txt --aggression 3 http://<TARGET>
