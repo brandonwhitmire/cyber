@@ -16,7 +16,7 @@ title = "07 - Check - Linux Privilege Escalation"
 
 ---
 
-1. [ ] Get [`penelope` shell]({{% ref "shells.md" %}})
+1. [ ] Get [`penelope` shell]({{% ref "shells.md#handler" %}})
 
 2. [ ] Run automated scanners in background.
     - [LinPEAS]({{% ref "privilege-escalation-linux.md#linpeas" %}})
