@@ -70,25 +70,35 @@
     }));
   }
 
-  document.querySelectorAll('.markdown .highlight, .markdown pre:has(> code)').forEach(function (block) {
-    if (block.matches('pre') && block.closest('.highlight')) {
-      return;
-    }
-    addCopyButton(block);
-  });
+  window.cyberAddCopyButtons = function (root) {
+    var scope = root || document;
+    var blockSelector = root
+      ? '.highlight, pre:has(> code)'
+      : '.markdown .highlight, .markdown pre:has(> code)';
+    var codeSelector = root ? 'code' : '.markdown code';
 
-  document.querySelectorAll('.markdown code').forEach(function (code) {
-    if (code.closest('pre, .highlight') || code.querySelector('.copy-code')) {
-      return;
-    }
-    var text = code.innerText.replace(/\n$/, '');
-    var button = makeCopyButton(function () {
-      return text;
+    scope.querySelectorAll(blockSelector).forEach(function (block) {
+      if (block.matches('pre') && block.closest('.highlight')) {
+        return;
+      }
+      addCopyButton(block);
     });
-    button.classList.add('copy-code-inline');
-    code.classList.add('has-copy');
-    code.appendChild(button);
-  });
+
+    scope.querySelectorAll(codeSelector).forEach(function (code) {
+      if (code.closest('pre, .highlight') || code.querySelector('.copy-code')) {
+        return;
+      }
+      var text = code.innerText.replace(/\n$/, '');
+      var button = makeCopyButton(function () {
+        return text;
+      });
+      button.classList.add('copy-code-inline');
+      code.classList.add('has-copy');
+      code.appendChild(button);
+    });
+  };
+
+  window.cyberAddCopyButtons(document);
 
   var chevron = '<svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>';
 
@@ -231,3 +241,6 @@
   }
 })();
 </script>
+{{- with resources.Get "ref-preview.js" }}
+<script>{{ .Content | safeJS }}</script>
+{{- end }}
