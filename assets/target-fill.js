@@ -1,6 +1,7 @@
 (function () {
   var STORAGE_KEY = 'book-target-value';
   var NEEDLE = '<TARGET>';
+  var PLACEHOLDER = 'TARGET';
   var roots = [];
   var originals = new WeakMap();
 
@@ -166,8 +167,8 @@
   input.className = 'target-fill-input';
   input.type = 'text';
   input.spellcheck = false;
-  input.placeholder = 'Target IP, host, or URL';
-  input.setAttribute('aria-label', 'Target IP, host, or URL');
+  input.placeholder = PLACEHOLDER;
+  input.setAttribute('aria-label', PLACEHOLDER);
 
   var clearBtn = document.createElement('button');
   clearBtn.type = 'button';
