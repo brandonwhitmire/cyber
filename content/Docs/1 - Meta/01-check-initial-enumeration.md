@@ -12,7 +12,7 @@ pushd /usr/share/wordlists/ && sudo gunzip rockyou.txt.gz ; popd
 # System update and install some packages
 sudo apt update -y
 sudo apt autoremove -y
-DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a sudo apt install -y --fix-missing flameshot ripgrep sshpass golang pocl-opencl-icd ntpsec-ntpdate autorecon penelope bloodyad docker.io docker-compose
+sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt install -y --fix-missing flameshot ripgrep sshpass golang pocl-opencl-icd ntpsec-ntpdate autorecon penelope bloodyad docker.io docker-compose
 # Update locate DB
 sudo updatedb
 # Manual tool installs
