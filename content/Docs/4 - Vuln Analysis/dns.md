@@ -33,18 +33,18 @@ echo '<IP_ADDR> <DOMAIN>' | sudo tee -a /etc/hosts
 
 ```bash
 # Query Nameserver for domain
-dig @<DNS_SERVER> +noall +answer +authority ns <DOMAIN>
+dig @<TARGET> +noall +answer +authority ns <DOMAIN>
 # PTR Record or Reverse DNS Query
-dig @<DNS_SERVER> +noall +answer +authority -x <DNS_SERVER>
-dig @<DNS_SERVER> +noall +answer +authority 127.0.0.1
+dig @<TARGET> +noall +answer +authority -x <TARGET>
+dig @<TARGET> +noall +answer +authority 127.0.0.1
 # Server version
-dig @<DNS_SERVER> +noall +answer +authority CH TXT version.bind
+dig @<TARGET> +noall +answer +authority CH TXT version.bind
 # All records
-dig @<DNS_SERVER> +noall +answer +authority ANY <DOMAIN>
+dig @<TARGET> +noall +answer +authority ANY <DOMAIN>
 # Zone transfer
-dig @<DNS_SERVER> +noall +answer +authority AXFR <DOMAIN>
+dig @<TARGET> +noall +answer +authority AXFR <DOMAIN>
 # The remaining ones
-for type in A AAAA CNAME MX NS SOA SRV TXT CAA ; do echo -e "\n--- $type ---" ; dig @<DNS_SERVER> +noall +answer +authority $type <DOMAIN> ; done
+for type in A AAAA CNAME MX NS SOA SRV TXT CAA ; do echo -e "\n--- $type ---" ; dig @<TARGET> +noall +answer +authority $type <DOMAIN> ; done
 ```
 
 ## Subdomains
