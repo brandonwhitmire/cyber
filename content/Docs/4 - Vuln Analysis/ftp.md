@@ -14,11 +14,15 @@ title = "🌐 FTP: TCP 20/21"
 - Commands: https://web.archive.org/web/20230326204635/https://www.smartfile.com/blog/the-ultimate-ftp-commands-list/
 - Server Return Codes: https://en.wikipedia.org/wiki/List_of_FTP_server_return_codes
 
+```bash
+nxc ftp <TARGET> --ls
+```
+
 **Download ALL files (anonymous creds)**
 ```bash
 sudo apt install -y lftp
 mkdir -p ~/my_data/ftp_files && cd ~/my_data/ftp_files
-lftp -e "set ssl:verify-certificate no;set ftp:list-options -a; mirror -c; bye" ftp://anon:anon@<TARGET>
+lftp -e "set ssl:verify-certificate no;set ftp:list-options -a; mirror -c; bye" ftp://anonymous:anonymous@<TARGET>
 ```
 
 ```bash

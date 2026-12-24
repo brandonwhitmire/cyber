@@ -230,6 +230,9 @@
       if (typeof window.cyberAddCopyButtons === 'function') {
         window.cyberAddCopyButtons(body);
       }
+      if (typeof window.cyberApplyTarget === 'function') {
+        window.cyberApplyTarget(body);
+      }
     }).catch(function () {
       if (token.aborted || link._refPreviewPanel !== panel) {
         return;

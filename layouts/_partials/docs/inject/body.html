@@ -88,9 +88,12 @@
       if (code.closest('pre, .highlight') || code.querySelector('.copy-code')) {
         return;
       }
-      var text = code.innerText.replace(/\n$/, '');
       var button = makeCopyButton(function () {
-        return text;
+        var clone = code.cloneNode(true);
+        clone.querySelectorAll('.copy-code').forEach(function (btn) {
+          btn.remove();
+        });
+        return clone.innerText.replace(/\n$/, '');
       });
       button.classList.add('copy-code-inline');
       code.classList.add('has-copy');
@@ -242,5 +245,8 @@
 })();
 </script>
 {{- with resources.Get "ref-preview.js" }}
+<script>{{ .Content | safeJS }}</script>
+{{- end }}
+{{- with resources.Get "target-fill.js" }}
 <script>{{ .Content | safeJS }}</script>
 {{- end }}

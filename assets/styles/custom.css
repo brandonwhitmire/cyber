@@ -460,8 +460,8 @@ html.toc-collapsed .sidebar-toggle-toc svg,
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--body-font-color);
-  background: var(--body-background);
+  color: #fff;
+  background: #222;
   border: var(--space-1) solid var(--gray-200);
   border-radius: var(--border-radius);
   box-shadow: var(--panel-shadow-strong);
@@ -469,7 +469,7 @@ html.toc-collapsed .sidebar-toggle-toc svg,
 }
 
 .expert-mode-toggle:hover {
-  background: var(--gray-100);
+  background: #333;
 }
 
 .expert-mode-toggle.is-on {
@@ -546,7 +546,83 @@ html.expert-mode .markdown details .markdown-inner {
 }
 
 article.markdown {
-  padding-bottom: 4.5rem;
+  padding-bottom: 7.25rem;
+}
+
+/* Floating target filler sits above Code Mode / Clear Checklists */
+.target-fill-panel {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 4.35rem;
+  z-index: 41;
+  width: 13.75rem;
+}
+
+.target-fill-field {
+  position: relative;
+}
+
+.target-fill-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: #fff;
+  background: #222;
+  border: var(--space-1) solid var(--gray-200);
+  border-radius: var(--border-radius);
+  box-shadow: var(--panel-shadow-strong);
+}
+
+.target-fill-input::placeholder {
+  color: color-mix(in srgb, #fff 72%, transparent);
+}
+
+.target-fill-field.has-value .target-fill-input {
+  padding-right: 1.7rem;
+}
+
+.target-fill-input:focus {
+  outline: 2px solid var(--color-link);
+  outline-offset: 1px;
+}
+
+.target-fill-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  transform: translateY(-50%);
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: var(--border-radius);
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.target-fill-clear:hover {
+  background: #333;
+}
+
+.target-fill-clear[hidden] {
+  display: none;
+}
+
+@media screen and (max-width: 56rem) {
+  .target-fill-panel {
+    right: 0.75rem;
+    bottom: 4.1rem;
+    width: 12.5rem;
+  }
 }
 
 /* Inline preview opened from a ref shortcode link */
