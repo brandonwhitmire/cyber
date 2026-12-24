@@ -18,13 +18,13 @@ title = "07 - Check - Linux Privilege Escalation"
 
 1. [ ] Get [`penelope` shell]({{% ref "shells.md#handler" %}})
 
-2. [ ] Run automated scanners in background.
+2. [ ] [Manual commands: `sudo -l`]({{% ref "privilege-escalation-linux.md#manual-survey" %}})
+    - Access rights sudo/SUID/SGID -> cross-check [GTFOBins](https://gtfobins.github.io/) + [Writable and SUID/SGID Files]({{% ref "nice-commands-linux.md#writable-and-suidsgid-files" %}})
+    - [Privileged Groups]({{% ref "security-contexts-linux.md#groups" %}}) + [Capabilities]({{% ref "privilege-escalation-linux.md#capabilities" %}})
+
+3. [ ] Run automated scanners in background.
     - [LinPEAS]({{% ref "privilege-escalation-linux.md#linpeas" %}})
         - [RootHound]({{% ref "privilege-escalation-linux.md#roothound" %}}): parse the LinPEAS output visual graph
     - [`pspy`: process monitor]({{% ref "privilege-escalation-linux.md#pspy" %}})
-
-3. [ ] [Manual commands: `sudo -l`]({{% ref "privilege-escalation-linux.md#manual-survey" %}})
-    - Access rights sudo/SUID/SGID -> cross-check [GTFOBins](https://gtfobins.github.io/) + [Writable and SUID/SGID Files]({{% ref "nice-commands-linux.md#writable-and-suidsgid-files" %}})
-    - [Privileged Groups]({{% ref "security-contexts-linux.md#groups" %}}) + [Capabilities]({{% ref "privilege-escalation-linux.md#capabilities" %}})
 
 4. [ ] [Hunt for credentials]({{% ref "finding-creds.md#linux" %}}): env, history, config files (`/opt`, web app configs), logs.

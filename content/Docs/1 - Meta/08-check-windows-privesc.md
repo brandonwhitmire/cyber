@@ -17,15 +17,15 @@ title = "08 - Check - Windows Privilege Escalation"
 
 ---
 
-1. [ ] Run automated survey tools in background
-    - [SharpUp, Seatbelt, winPEAS]({{% ref "privilege-escalation-windows.md#sharpup-seatbelt-winpeas" %}})
-    - [PrivHound]({{< ref "privhound.md" >}})
-    - (Domain) [Bloodhound]({{% ref "bloodhound.md" %}})
-
-2. [ ] Manual comands
+1. [ ] Manual comands
     - `whoami /priv`
     - [Manual Survey]({{% ref "privilege-escalation-windows.md#manual-survey" %}})
     - [User Attributes Mining (via netexec)]({{% ref "netexec.md#user-account-description" %}})
+
+2. [ ] Run automated survey tools in background
+    - [SharpUp, Seatbelt, winPEAS]({{% ref "privilege-escalation-windows.md#sharpup-seatbelt-winpeas" %}})
+    - [PrivHound]({{< ref "privhound.md" >}})
+    - (Domain) [Bloodhound]({{% ref "bloodhound.md" %}})
 
 3. [ ] Look for interesting files on the server that may have credentials or other sensitive info.
     - [Credential Hunting]({{% ref "finding-creds.md" %}})

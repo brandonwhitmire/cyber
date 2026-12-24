@@ -11,8 +11,8 @@ title = "01 - Check - Initial Enumeration"
 pushd /usr/share/wordlists/ && sudo gunzip rockyou.txt.gz ; popd
 # System update and install some packages
 sudo apt update -y
-sudo apt autoremove -y
 sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt install -y --fix-missing flameshot ripgrep sshpass golang pocl-opencl-icd ntpsec-ntpdate autorecon penelope bloodyad docker.io docker-compose
+sudo apt autoremove -y
 # Update locate DB
 sudo updatedb
 # Manual tool installs
