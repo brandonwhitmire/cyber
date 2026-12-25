@@ -19,28 +19,28 @@ title = "Nmap"
 
 ```bash
 # TCP All Ports + UDP
-export TARGET="<TARGET>" ; sudo nmap -n -Pn -sS -p- -sV -sC --open --stats-every 30s -vvv -oA "nmap_all_tcp_$TARGET" $TARGET ; tools/udpx -c 128 -w 1000 -o "udpx_$TARGET.json" $TARGET
+sudo nmap -n -Pn -sS -p- -sV -sC --open --stats-every 30s -vvv -oA "nmap_all_tcp_<TARGET>" <TARGET> ; tools/udpx -c 128 -w 1000 -o "udpx_<TARGET>.json" <TARGET>
 
 # UDP Top 100
-sudo nmap -n -Pn -sU --top-ports 100 -sV --version-all -sC --open -vvv --stats-every 30s -oA "nmap_top100_udp_$TARGET" $TARGET 
+sudo nmap -n -Pn -sU --top-ports 100 -sV --version-all -sC --open -vvv --stats-every 30s -oA "nmap_top100_udp_<TARGET>" <TARGET>
 ```
 
 ### Host Discovery
 
 ```bash
 # ARP (default behavior)
-sudo nmap -sn -PR --send-eth -n -v -oA host_discovery_simple.txt --excludefile scope_excludes.txt -iL scope.txt
+sudo nmap -sn -PR --send-eth -n -v -oA host_discovery_simple <TARGET>
 
 # Basic host discovery
-sudo nmap --open -oA host_discovery_simple.txt --excludefile scope_excludes.txt -iL scope.txt
+sudo nmap --open -oA host_discovery_simple <TARGET>
 
 # Optimized for labs (-T4 --max-rtt-timeout 150ms --min-parallelism 100 --min-rate 1000 --max-retries 1)
-sudo nmap -n -sn -v --stats-every 30s -PS445,80,443,3389,135,5985,22,8080,111 -oA host_discovery_lab.txt --excludefile scope_excludes.txt -iL scope.txt -T4 --max-rtt-timeout 150ms --min-parallelism 100 --min-rate 1000 --max-retries 1
+sudo nmap -n -sn -v --stats-every 30s -PS445,80,443,3389,135,5985,22,8080,111 -oA host_discovery_lab -T4 --max-rtt-timeout 150ms --min-parallelism 100 --min-rate 1000 --max-retries 1 <TARGET>
 
 # Find live hosts + extract to list
 sudo nmap -n -sn --reason -oA host_disc <TARGET>
 grep 'Status: Up' host_disc.gnmap | awk '{print $2}' | tee live_hosts.txt
-awk '/Up$/{print $2}' host_discovery.txt > live_hosts.txt
+awk '/Up$/{print $2}' host_disc.gnmap > live_hosts.txt
 ```
 
 For "ghost hosts" consider: `-PU137,138,161,53,67,123,500,4500` to discover via UDP (though very slow)
@@ -48,8 +48,8 @@ For "ghost hosts" consider: `-PU137,138,161,53,67,123,500,4500` to discover via 
 ### Port Scanning
 
 ```bash
-# Scan live hosts with list (top 1000 ports)
-sudo nmap -n -Pn -sS -sV -sC --reason --top-ports=1000 -oA host_disc_live --excludefile scope_excludes.txt -iL live_hosts.txt
+# Scan top 1000 ports
+sudo nmap -n -Pn -sS -sV -sC --reason --top-ports=1000 -oA host_disc_live <TARGET>
 ```
 
 #### All Ports
@@ -63,15 +63,15 @@ Full TCP + UDP coverage for thorough host enumeration.
 
 ```bash
 # RustScan (-sT)
-rustscan -a live_hosts.txt --ulimit 5000 -- -sC -sV -v --stats-every 30s -oA rustscan_all_tcp
+rustscan -a <TARGET> --ulimit 5000 -- -sC -sV -v --stats-every 30s -oA rustscan_all_tcp
 
 # Masscan (-sS) + Nmap: large networks
-sudo masscan --rate 1000 -p1-65535 -iL live_hosts.txt -oL masscan.txt -e <INTERFACE>
+sudo masscan --rate 1000 -p1-65535 <TARGET> -oL masscan.txt -e <INTERFACE>
 PORTS=$(awk '/open/ {print $3}' masscan.txt | sort -u | paste -sd, -)
-sudo nmap --stats-every 30s -sS -sV -sC -v -p$PORTS -oA masscan_nmap_all_tcp --excludefile scope_excludes.txt -iL live_hosts.txt
+sudo nmap --stats-every 30s -sS -sV -sC -v -p$PORTS -oA masscan_nmap_all_tcp <TARGET>
 
 # nmap only
-sudo nmap -n -Pn -sS -p- --stats-every 30s -oA nmap_all_tcp --excludefile scope_excludes.txt -iL live_hosts.txt
+sudo nmap -n -Pn -sS -p- --stats-every 30s -oA nmap_all_tcp <TARGET>
 ```
 
 ##### UDP
@@ -81,16 +81,16 @@ sudo nmap -n -Pn -sS -p- --stats-every 30s -oA nmap_all_tcp --excludefile scope_
 **NOTE: scan UDP with both `udpx` and `nmap`!!!**
 ```bash
 # Max 128 conns, max wait 1000ms
-./udpx -c 128 -w 1000 -o udpx_results.json --excludefile scope_excludes.txt -tf live_hosts.txt
+./udpx -c 128 -w 1000 -o udpx_results.json -t <TARGET>
 
 # Top 100 (full UDP -p- ports UDP is way too slow)
-sudo nmap -n -Pn -sU --top-ports 100 -sV -sC --open -vvv --stats-every 30s -oA nmap_top100_udp --excludefile scope_excludes.txt -iL live_hosts.txt
+sudo nmap -n -Pn -sU --top-ports 100 -sV -sC --open -vvv --stats-every 30s -oA nmap_top100_udp <TARGET>
 ```
 
 ### Service Scanning
 
 ```bash
-sudo nmap -n -Pn -sn -sV -sC -O --excludefile scope_excludes.txt -iL live_hosts.txt
+sudo nmap -n -Pn -sV -sC -O <TARGET>
 ```
 
 ### Statically-compiled `nmap`
@@ -103,12 +103,12 @@ sudo nmap -n -Pn -sn -sV -sC -O --excludefile scope_excludes.txt -iL live_hosts.
 
 **Discovery-like Command (scans common ports)**
 ```bash
-sudo ./nmap -n -sS -p21,22,23,53,80,135,139,389,443,445,1433,3389,5985,5986,8080 --open --stats-every 30s -vvv <SUBNET>
+sudo ./nmap -n -sS -p21,22,23,53,80,135,139,389,443,445,1433,3389,5985,5986,8080 --open --stats-every 30s -vvv <TARGET>
 ```
 
 **Full Port Scan**
 ```bash
-sudo ./nmap -p- -sS -Pn -n -T4 --min-rate 5000 -oN nmap_allports.txt -stats-every 30s -vvv <TARGET>
+sudo ./nmap -p- -sS -Pn -n -T4 --min-rate 5000 -oN nmap_allports.txt --stats-every 30s -vvv <TARGET>
 ```
 
 ### Nmap Scripting Engine (NSE)
@@ -161,10 +161,10 @@ Location: `/usr/share/nmap/scripts`
 #### Install New NSE Script
 
 ```bash
-sudo wget --output-file /usr/share/nmap/scripts/<SCRIPT>.nse \
+sudo wget -O /usr/share/nmap/scripts/<SCRIPT>.nse \
     https://svn.nmap.org/nmap/scripts/<SCRIPT>.nse
 
-nmap --script-updatedb
+sudo nmap --script-updatedb
 ```
 
 ## Miscellaneous
@@ -186,5 +186,5 @@ sudo nmap -n -Pn --max-retries=1 --source-port <SRC_PORT> -D RND:5 <TARGET>
 --top-ports=<NUM>
 --script <SCRIPT>
 -g <SRC_PORT>
---dns-server <NAMESERVER>
+--dns-servers <NAMESERVER>
 ```
