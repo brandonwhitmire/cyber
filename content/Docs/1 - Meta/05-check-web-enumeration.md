@@ -6,7 +6,7 @@ title = "05 - Check - Web Enumeration"
 
 ## Active Recon
 
-1. [ ] Add domain to `/etc/hosts` file and [`EyeWitness` all pages from `nmap` results]({{% ref "common-web-applications.md#eyewitness" %}})
+1. [ ] Add domain to `/etc/hosts` file and [EyeWitness all pages from `nmap` results]({{% ref "common-web-applications.md#eyewitness" %}})
 
 2. [ ] Fingerprint server technology and check for known CVEs, [`robots.txt` or `sitemap.xml` for hidden endpoints]({{% ref "http.md#basic-enumeration" %}})
 

@@ -18,7 +18,7 @@ title = "08 - Check - Windows Privilege Escalation"
 ---
 
 1. [ ] Manual comands
-    - `whoami /priv`
+    - `whoami /all`
     - [Manual Survey]({{% ref "privilege-escalation-windows.md#manual-survey" %}})
     - [User Attributes Mining (via netexec)]({{% ref "netexec.md#user-account-description" %}})
 

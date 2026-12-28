@@ -96,14 +96,14 @@ $HOME/go/bin/katana -output katana_crawl.txt -depth 5 -u http://<TARGET>
 
 ```bash
 # Directory Bruteforce
-feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_common --scan-dir-listings --insecure --redirects -u http://<TARGET>
+feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_common --scan-dir-listings --insecure --redirects -u http://<TARGET> -C 404
 
 ### Bruteforce w/ File Extensions
 # LINUX
-feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_extensions --scan-dir-listings --insecure --redirects -x php,html,htm,txt,bak,zip,xml,json,js,sh,py,config -u http://<TARGET>
+feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_extensions --scan-dir-listings --insecure --redirects -x php,html,htm,txt,bak,zip,xml,json,js,sh,py,config -u http://<TARGET> -C 404
 
 # WIN:
-feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_extensions --scan-dir-listings --insecure --redirects -x asp,aspx,ashx,asmx,html,htm,txt,bak,zip,xml,json,js,config,cs -u http://<TARGET>
+feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_extensions --scan-dir-listings --insecure --redirects -x asp,aspx,ashx,asmx,html,htm,txt,bak,zip,xml,json,js,config,cs -u http://<TARGET> -C 404
 ```
 
 ## URL Encoding
