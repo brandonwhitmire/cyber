@@ -63,7 +63,7 @@ Full TCP + UDP coverage for thorough host enumeration.
 
 ```bash
 # RustScan (-sT)
-rustscan -a <TARGET> --ulimit 5000 -- -sC -sV -v --stats-every 30s -oA rustscan_all_tcp
+rustscan -a <TARGET> --ulimit 5000 -- -sV -sC -v --stats-every 30s -oA rustscan_all_tcp
 
 # Masscan (-sS) + Nmap: large networks
 sudo masscan --rate 1000 -p1-65535 <TARGET> -oL masscan.txt -e <INTERFACE>
@@ -121,7 +121,7 @@ The Nmap Scripting Engine (NSE) extends Nmap's functionality with custom scripts
 
 **Basic Usage:**
 - `-sC` - Run a set of popular, common scripts
-- `--script` - Run specific scripts by name, category, or file path
+- `--script '<REGEX>'` - Run specific scripts by name, category, or file path
 - `--script-help` - Show help manual for script and its `--script-args`
 
 **Advanced Usage:**
@@ -165,26 +165,4 @@ sudo wget -O /usr/share/nmap/scripts/<SCRIPT>.nse \
     https://svn.nmap.org/nmap/scripts/<SCRIPT>.nse
 
 sudo nmap --script-updatedb
-```
-
-## Miscellaneous
-
-```bash
-# Create HTML report from nmap XML
-# https://nmap.org/book/output.html
-xsltproc <SCAN_FILE>.xml -o <OUTPUT>.html
-
-# Decoy scan using multiple source IPs
-sudo nmap -n -Pn --max-retries=1 --source-port <SRC_PORT> -D RND:5 <TARGET>
-
-# Performance and Behavior Flags
---max-retries <ATTEMPTS>
--T <AGGRESSION_1_5>
---packet-trace
---reason
---disable-arp-ping
---top-ports=<NUM>
---script <SCRIPT>
--g <SRC_PORT>
---dns-servers <NAMESERVER>
 ```

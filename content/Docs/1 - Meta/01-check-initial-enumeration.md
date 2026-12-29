@@ -11,12 +11,12 @@ title = "01 - Check - Initial Enumeration"
 pushd /usr/share/wordlists/ && sudo gunzip rockyou.txt.gz ; popd
 # System update and install some packages
 sudo apt update -y
-sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt install -y --fix-missing flameshot ripgrep sshpass golang pocl-opencl-icd ntpsec-ntpdate autorecon penelope bloodyad docker.io docker-compose
+sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt install -y --fix-missing flameshot ripgrep sshpass golang pocl-opencl-icd ntpsec-ntpdate autorecon penelope bloodyad docker.io docker-compose rustscan
 sudo apt autoremove -y
 # Update locate DB
 sudo updatedb
 # Manual tool installs
-curl -LsSf --connect-timeout 5 https://astral.sh/uv/install.sh | sh && curl -LsSf --connect-timeout 5 https://astral.sh/uv/install.sh | sudo sh
+curl -LsSf --connect-timeout 3 https://astral.sh/uv/install.sh | sh && curl -LsSf --connect-timeout 3 https://astral.sh/uv/install.sh | sudo sh
 sudo rm -f /usr/local/bin/nxcblast ; sudo wget -q https://raw.githubusercontent.com/brandonwhitmire/nxcblast/main/nxcblast.py -O /usr/local/bin/nxcblast && sudo chmod +x /usr/local/bin/nxcblast
 git clone https://github.com/brandonwhitmire/cyber-tools.git $HOME/cyber-tools
 "$HOME/cyber-tools/tools.sh" --install

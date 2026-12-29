@@ -48,3 +48,18 @@ impacket-dcomexec <USER>:<PASS>@<TARGET>
 # Ports: 445
 impacket-atexec <USER>:<PASS>@<TARGET> "<COMMAND>"
 ```
+
+## Exploits
+
+For older versions of Windows, a more thorough scan can show if there are any easy-wins vulnerabilities:
+
+- **MS08-067** (netapi)
+    - Windows 2000 / XP / Server 2003 / 2008 pre-SP
+- **MS09-050** (EDUCATEDSCHOLAR)
+    - Vista / Server 2008 Gold/SP1/SP2
+- **MS17-010** (EternalBlue)
+    - XP / 7 / Server 2008 R2 / 2012
+
+```bash
+nmap -n -Pn -p445 -sV --script "smb-*" <TARGET>
+```
