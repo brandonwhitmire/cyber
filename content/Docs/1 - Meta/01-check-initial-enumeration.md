@@ -55,9 +55,10 @@ sudo bash -c "echo \"alias penelope='penelope --oscp-safe'\" >> /root/.zshrc"
     - [ICMP sweep ping or fping]({{% ref "scanning.md#ping-sweep" %}})
 
 3. [ ] [NMAP All Ports (TCP + UDP)]({{% ref "nmap.md#quickstart" %}})
+    - `autorecon <TARGET>`
 
 4. [ ] Check for vulnerabilities in discovered services / service versions.
     - Search ExploitDB: `searchsploit --nmap <NMAP_XML>`
     - Search for `site:github.com <Service> <Version> exploit|rce`
 
-5. [ ] [`netexec` sweep with ALL PROTOCOLS]({{% ref "netexec.md#protocol-spraying" %}}) and check for **anonymous** logons
+5. [ ] [`nxcblast` sweep with ALL PROTOCOLS]({{% ref "netexec.md#protocol-spraying" %}}) and check for **anonymous** logons
