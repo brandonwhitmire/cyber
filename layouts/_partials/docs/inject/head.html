@@ -9,11 +9,6 @@
     } else if (window.matchMedia('(max-width: 56rem)').matches) {
       document.documentElement.classList.add('toc-collapsed');
     }
-    var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
-    var isChecklistPage = path === '/' || path === '/cyber' || /\/docs\/1---meta(?:\/|$)/.test(path);
-    if (localStorage.getItem('book-expert-mode') === '1' && !isChecklistPage) {
-      document.documentElement.classList.add('expert-mode');
-    }
   } catch (e) {}
 })();
 </script>

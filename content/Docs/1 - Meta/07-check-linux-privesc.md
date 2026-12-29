@@ -18,7 +18,7 @@ title = "07 - Check - Linux Privilege Escalation"
 
 1. [ ] Get [`penelope` shell]({{% ref "shells.md#handler" %}})
 
-2. [ ] [Manual commands: `sudo -l`]({{% ref "privilege-escalation-linux.md#manual-survey" %}})
+2. [ ] [Manual commands: `sudo -l` or `sudo --version`]({{% ref "privilege-escalation-linux.md#manual-survey" %}})
     - Access rights sudo/SUID/SGID -> cross-check [GTFOBins](https://gtfobins.github.io/) + [Writable and SUID/SGID Files]({{% ref "nice-commands-linux.md#writable-and-suidsgid-files" %}})
     - [Privileged Groups]({{% ref "security-contexts-linux.md#groups" %}}) + [Capabilities]({{% ref "privilege-escalation-linux.md#capabilities" %}})
 

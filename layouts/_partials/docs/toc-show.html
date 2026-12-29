@@ -1,0 +1,9 @@
+{{- $tocEnabled := and
+  (not (eq .Params.bookToC false))
+  (not (eq .Site.Params.BookToC false))
+-}}
+{{- $hasToc := false -}}
+{{- with .TableOfContents -}}
+  {{- $hasToc = findRE `<a[\s>]` . 1 -}}
+{{- end -}}
+{{- return and $tocEnabled $hasToc -}}

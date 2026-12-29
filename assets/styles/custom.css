@@ -449,38 +449,12 @@ html.toc-collapsed .sidebar-toggle-toc svg,
   }
 }
 
-/* Expert mode: hide explanations, keep headings and commands */
-.expert-mode-toggle {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  z-index: 40;
-  padding: 0.5rem 0.85rem;
+.clear-checklist,
+.target-size-probe {
+  padding: 0.5rem 1rem;
   font: inherit;
   font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #fff;
-  background: #222;
   border: var(--space-1) solid var(--gray-200);
-  border-radius: var(--border-radius);
-  box-shadow: var(--panel-shadow-strong);
-  cursor: pointer;
-}
-
-.expert-mode-toggle:hover {
-  background: #333;
-}
-
-.expert-mode-toggle.is-on {
-  color: #fff;
-  background: #8b5cf6;
-  border-color: #7c3aed;
-}
-
-.expert-mode-toggle.is-on:hover {
-  background: #7c3aed;
-  border-color: #6d28d9;
 }
 
 .clear-checklist {
@@ -488,74 +462,37 @@ html.toc-collapsed .sidebar-toggle-toc svg,
   bottom: 1.5rem;
   right: 1.5rem;
   z-index: 41;
-  padding: 0.5rem 1rem;
-  font: inherit;
-  font-size: 0.85rem;
   color: #fff;
   background: #222;
-  border: var(--space-1) solid var(--gray-200);
   border-radius: var(--border-radius);
   box-shadow: var(--panel-shadow-strong);
   cursor: pointer;
 }
 
-html.expert-mode .markdown :is(p, blockquote, table, img, figure, hr, iframe, video, .mermaid):not(:has(pre, .highlight)):not(.ref-preview *) {
-  display: none !important;
-}
-
-html.expert-mode .markdown li:not(:has(pre, .highlight)):not(.ref-preview *) {
-  display: none !important;
-}
-
-html.expert-mode .markdown :is(ul, ol):not(:has(li:has(pre, .highlight))):not(.ref-preview *) {
-  display: none !important;
-}
-
-html.expert-mode .markdown details:not(:has(pre, .highlight)):not(.ref-preview *) {
-  display: none !important;
-}
-
-html.expert-mode .markdown :is(h1, h2, h3, h4, h5, h6) {
-  margin-block: 0.85em 0.35em;
-  font-size: 1rem;
-  opacity: 0.72;
-}
-
-html.expert-mode .markdown h1 {
-  font-size: 1.25rem;
-  opacity: 0.9;
-}
-
-html.expert-mode .markdown details {
-  background: transparent;
-  box-shadow: none;
-  border: none;
-  padding: 0;
-}
-
-html.expert-mode .markdown details summary {
-  background: transparent;
-  border: none;
-  margin: 0 0 0.35em;
-  padding: 0.2em 0;
-  font-size: 0.95rem;
-}
-
-html.expert-mode .markdown details .markdown-inner {
-  padding-top: 0;
+.target-size-probe {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 article.markdown {
+  padding-bottom: 5rem;
+}
+
+body:has(.clear-checklist) article.markdown {
   padding-bottom: 7.25rem;
 }
 
-/* Floating target filler sits above Code Mode / Clear Checklists */
+/* Floating target filler sits above CLEAR Checklists when that button is present */
 .target-fill-panel {
   position: fixed;
   right: 1.5rem;
-  bottom: 4.35rem;
+  bottom: 1.5rem;
   z-index: 41;
-  width: 13.75rem;
+}
+
+body:has(.clear-checklist) .target-fill-panel {
+  bottom: 4.35rem;
 }
 
 .target-fill-field {
@@ -615,14 +552,6 @@ article.markdown {
 
 .target-fill-clear[hidden] {
   display: none;
-}
-
-@media screen and (max-width: 56rem) {
-  .target-fill-panel {
-    right: 0.75rem;
-    bottom: 4.1rem;
-    width: 12.5rem;
-  }
 }
 
 /* Inline preview opened from a ref shortcode link */

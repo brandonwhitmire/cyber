@@ -211,10 +211,35 @@
     sync();
   });
 
+  function matchClearChecklistSize() {
+    var clearBtnEl = document.querySelector('.clear-checklist');
+    var probe = null;
+    if (!clearBtnEl) {
+      probe = document.createElement('button');
+      probe.type = 'button';
+      probe.className = 'target-size-probe';
+      probe.textContent = 'CLEAR Checklists';
+      probe.setAttribute('aria-hidden', 'true');
+      probe.tabIndex = -1;
+      probe.style.visibility = 'hidden';
+      probe.style.pointerEvents = 'none';
+      document.body.appendChild(probe);
+      clearBtnEl = probe;
+    }
+    var rect = clearBtnEl.getBoundingClientRect();
+    panel.style.width = rect.width + 'px';
+    input.style.height = rect.height + 'px';
+    if (probe) {
+      probe.remove();
+    }
+  }
+
   field.appendChild(input);
   field.appendChild(clearBtn);
   panel.appendChild(field);
   document.body.appendChild(panel);
+  matchClearChecklistSize();
+  window.addEventListener('resize', matchClearChecklistSize);
   syncClearButton();
   applyAll(input.value.trim());
 })();
