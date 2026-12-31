@@ -39,4 +39,4 @@ title = "07 - Check - Linux Privilege Escalation"
     - [`pspy`: process monitor]({{% ref "privilege-escalation-linux.md#pspy" %}})
     - `./lse.sh -i -l1 2>&1 | tee "/tmp/lse_<TARGET>.txt"`
 
-4. [ ] [Hunt for credentials]({{% ref "finding-creds.md#linux" %}}): env, history, config files (`/opt`, web app configs), logs.
+4. [ ] [Hunt for credentials]({{% ref "finding-creds.md#linux" %}}): env, history, config files (`/opt`, web app configs), logs, try username or `password` as password for `su`
