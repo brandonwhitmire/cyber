@@ -33,7 +33,7 @@ net.exe time /domain /set /y
 | **3269** | **GC SSL**         | Secure Global Catalog.                                                  |
 
 ```bash
-sudo nmap -n -Pn -p 53,88,389,445,636,3268,3269 --open -oA nmap_find_dc.txt -v <TARGET>
+sudo nmap -n -Pn -p 53,88,389,445,636,3268,3269 --open -oA "nmap_find_dc_<TARGET>" -v <TARGET>
 ```
 
 ![[ldap#PowerShell Enumerator]]
@@ -53,7 +53,7 @@ Deep-dive of GPOs. Unlike standard tools that check permissions, this parses the
 group3r.exe -s
 
 # Full Scan (Output to File)
-group3r.exe -f results.log
+group3r.exe -f "group3r_<DOMAIN>.log"
 ```
 
 # User Enumeration

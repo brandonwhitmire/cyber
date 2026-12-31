@@ -38,12 +38,12 @@ netexec ; sleep 5 && sed -i 's/bh_enabled = False/bh_enabled = True/' ~/.nxc/nxc
 #### SharpHound
 
 ```bash
-.\SharpHound.exe -c All --zipfilename bh_logs.zip --OutputDirectory <PATH>
+.\SharpHound.exe -c All --zipfilename "bh_logs_<DOMAIN>.zip" --OutputDirectory <PATH>
 ```
 
 ```powershell
 Import-Module .\SharpHound.ps1
-Invoke-Bloodhound -CollectionMethod All -ZipFileName bh_logs.zip -OutputDirectory <PATH>
+Invoke-Bloodhound -CollectionMethod All -ZipFileName "bh_logs_<DOMAIN>.zip" -OutputDirectory <PATH>
 ```
 
 ### Linux

@@ -66,10 +66,10 @@ curl -skL http://<TARGET>/sitemap.xml
 curl -skL http://<TARGET>/robots.txt
 
 # Enum web server + version + OS + frameworks + libraries
-whatweb --log-brief=whatweb_scan.txt --aggression 3 http://<TARGET>
+whatweb --log-brief="whatweb_<TARGET>.txt" --aggression 3 http://<TARGET>
 
 # Fingerprint + vuln scan
-nikto -o nikto_vuln_scan.txt -C all -h http://<TARGET>
+nikto -o "nikto_<TARGET>.txt" -C all -h http://<TARGET>
 ```
 
 ![[ffuf#vHost Brute-Force]]
@@ -82,7 +82,7 @@ nikto -o nikto_vuln_scan.txt -C all -h http://<TARGET>
 sudo apt install -y golang
 CGO_ENABLED=1 go install github.com/projectdiscovery/katana/cmd/katana@latest
 
-$HOME/go/bin/katana -output katana_crawl.txt -depth 5 -u http://<TARGET>
+$HOME/go/bin/katana -output "katana_<TARGET>.txt" -depth 5 -u http://<TARGET>
 ```
 
 ## Directory Brute-Forcing
@@ -96,14 +96,14 @@ $HOME/go/bin/katana -output katana_crawl.txt -depth 5 -u http://<TARGET>
 
 ```bash
 # Directory Bruteforce
-feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_common --scan-dir-listings --insecure --redirects -u http://<TARGET> -C 404
+feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o "feroxbuster_dir_common_<TARGET>" --scan-dir-listings --insecure --redirects -u http://<TARGET> -C 404
 
 ### Bruteforce w/ File Extensions
 # LINUX
-feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_extensions --scan-dir-listings --insecure --redirects -x php,html,htm,txt,bak,zip,xml,json,js,sh,py,config -u http://<TARGET> -C 404
+feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o "feroxbuster_dir_extensions_linux_<TARGET>" --scan-dir-listings --insecure --redirects -x php,html,htm,txt,bak,zip,xml,json,js,sh,py,config -u http://<TARGET> -C 404
 
 # WIN:
-feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o feroxbuster_dir_extensions --scan-dir-listings --insecure --redirects -x asp,aspx,ashx,asmx,html,htm,txt,bak,zip,xml,json,js,config,cs -u http://<TARGET> -C 404
+feroxbuster -t 64 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 5 -o "feroxbuster_dir_extensions_windows_<TARGET>" --scan-dir-listings --insecure --redirects -x asp,aspx,ashx,asmx,html,htm,txt,bak,zip,xml,json,js,config,cs -u http://<TARGET> -C 404
 ```
 
 ## URL Encoding

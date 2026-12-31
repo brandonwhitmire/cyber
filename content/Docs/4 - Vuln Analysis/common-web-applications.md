@@ -19,7 +19,7 @@ cd ..
 source eyewitness-venv/bin/activate
 
 # SCAN using nmap XML results output
-python Python/EyeWitness.py --web -d ../scan_eyewitness -x ../<NMAP_XML>
+python Python/EyeWitness.py --web -d "../eyewitness_<TARGET>" -x ../<NMAP_XML>
 ```
 
 ## Wordpress

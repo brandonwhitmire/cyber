@@ -215,7 +215,7 @@ sudo proxychains msfconsole
 # USE nmap's builtin --proxy option
 nmap -sT -Pn -n --proxy socks4://127.0.0.1:9050 <TARGET>
 # --unprivileged avoids raw sockets and "bad" packets
-nmap -n -Pn -sT -sV --unprivileged --proxy socks4://127.0.0.1:9050 -p21,22,23,53,80,135,139,389,443,445,1433,3389,5985,5986,8080 --stats-every 15s --open -v -oA nmap_subnet_discovery <TARGET_SUBNET>
+nmap -n -Pn -sT -sV --unprivileged --proxy socks4://127.0.0.1:9050 -p21,22,23,53,80,135,139,389,443,445,1433,3389,5985,5986,8080 --stats-every 15s --open -v -oA "nmap_subnet_discovery_<TARGET_SUBNET>" <TARGET_SUBNET>
 ```
 
 ### Pre-Requisites

@@ -80,7 +80,7 @@ Check various sites, especially for different types of IT admins, to skim inform
 
 - Leaked Creds: https://dehashed.com/
     - https://github.com/sm00v/Dehashed
-    - `curl 'https://api.dehashed.com/search?query=domain:target.com&size=1000' -u <EMAIL>:<API_KEY> -H 'Accept: application/json' > dehashed_results.json`
+    - `curl 'https://api.dehashed.com/search?query=domain:<DOMAIN>&size=1000' -u <EMAIL>:<API_KEY> -H 'Accept: application/json' > "dehashed_<DOMAIN>.json"`
 - Leaked Creds: https://github.com/trufflesecurity/truffleHog
 - Public (Data) Buckets: https://buckets.grayhatwarfare.com/
 

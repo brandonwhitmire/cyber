@@ -45,6 +45,8 @@ The Linux Kernel natively **ignores SUID/SGID bits on interpreted scripts** (`.s
 
 ## Groups
 
+- https://steflan-security.com/linux-privilege-escalation-exploiting-user-groups
+
 Certain groups for a user's `id` output could give greater access:
 
 - `disk`: can mount any disk with `debugfs` to read the file system

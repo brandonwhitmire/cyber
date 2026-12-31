@@ -108,8 +108,8 @@ Arjun will attempt to discover all parameters.
 ```bash
 uv tool install arjun
 
-arjun -t 8 -oT arjun_parameter_get.txt -w large -m GET -u http://<TARGET>
-arjun -t 8 -oT arjun_parameter_post.txt -w large -m POST -u http://<TARGET>
+arjun -t 8 -oT "arjun_parameter_get_<TARGET>.txt" -w large -m GET -u http://<TARGET>
+arjun -t 8 -oT "arjun_parameter_post_<TARGET>.txt" -w large -m POST -u http://<TARGET>
 ```
 
 #### GET

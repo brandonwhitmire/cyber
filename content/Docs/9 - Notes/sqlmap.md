@@ -165,7 +165,7 @@ sqlmap --dns-domain=<DOMAIN> -u "<URL>"
 sqlmap --batch --parse-errors -u "http://target.com/vuln.php?id=1"
 
 # Log traffic to file
-sqlmap --batch -t /tmp/traffic.txt -u "http://target.com/vuln.php?id=1"
+sqlmap --batch -t "/tmp/sqlmap_traffic_<TARGET>.txt" -u "http://target.com/vuln.php?id=1"
 
 # Verbose (e.g. level 6)
 sqlmap -v 6 --batch -u "http://target.com/vuln.php?id=1"

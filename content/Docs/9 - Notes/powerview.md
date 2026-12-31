@@ -28,7 +28,7 @@ $Cred = New-Object System.Management.Automation.PSCredential('<DOMAIN>\<USER>', 
 Get-DomainUser -Identity <USER> -Domain <DOMAIN> | Select-Object -Property name,samaccountname,description,memberof,whencreated,pwdlastset,lastlogontimestamp,accountexpires,admincount,userprincipalname,serviceprincipalname,useraccountcontrol
 
 # Export all domain usernames to a file (e.g. for Kerbrute)
-Get-DomainUser * | Select-Object -ExpandProperty samaccountname | Foreach {$_.TrimEnd()} | Set-Content adusers.txt
+Get-DomainUser * | Select-Object -ExpandProperty samaccountname | Foreach {$_.TrimEnd()} | Set-Content "adusers_<DOMAIN>.txt"
 
 # Enumerate Domain Admins (recursive group membership)
 Get-DomainGroupMember -Identity "Domain Admins" -Recurse

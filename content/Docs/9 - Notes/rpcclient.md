@@ -8,7 +8,7 @@ title = "rpcclient"
 All session commands can run non-interactively with `-c "command"` for piping/redirecting:
 
 ```bash
-rpcclient -U '<USER>%<PASSWORD>' <TARGET> -c "enumdomusers" > users.txt
+rpcclient -U '<USER>%<PASSWORD>' <TARGET> -c "enumdomusers" > "users_<TARGET>.txt"
 ```
 
 ## Connecting
@@ -35,8 +35,8 @@ lookupnames <USERNAME>          # resolve username to SID
 enumprivs                       # privileges assigned to current user
 
 # Non-interactive: user list pipeline
-rpcclient -U '<USER>%<PASSWORD>' -c 'enumdomusers;quit' <TARGET> | tee rpcclient_log
-grep -o 'user:\[[^]]*\]' rpcclient_log | cut -d '[' -f2 | cut -d ']' -f1 > domain_users.txt
+rpcclient -U '<USER>%<PASSWORD>' -c 'enumdomusers;quit' <TARGET> | tee "rpcclient_<TARGET>.log"
+grep -o 'user:\[[^]]*\]' "rpcclient_<TARGET>.log" | cut -d '[' -f2 | cut -d ']' -f1 > "domain_users_<TARGET>.txt"
 ```
 
 ### Domain and Shares

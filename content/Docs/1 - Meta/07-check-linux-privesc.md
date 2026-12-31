@@ -16,6 +16,17 @@ title = "07 - Check - Linux Privilege Escalation"
 
 ---
 
+# Top 6 (in order)
+
+1) `sudo -l` / sudo version (NOPASSWD, known-vuln sudo)
+2) SUID/SGID binaries
+3) Capabilities (`cap_setuid` etc.)
+4) Cron jobs: writable scripts, wildcards, PATH abuse
+5) Writable files/dirs that root executes, writable PATH entries
+6) Creds in configs/history/env, then kernel version (last resort)
+
+---
+
 1. [ ] Get [`penelope` shell]({{% ref "shells.md#handler" %}})
 
 2. [ ] [Manual commands: `sudo -l` or `sudo --version`]({{% ref "privilege-escalation-linux.md#manual-survey" %}})
@@ -26,5 +37,6 @@ title = "07 - Check - Linux Privilege Escalation"
     - [LinPEAS]({{% ref "privilege-escalation-linux.md#linpeas" %}})
         - [RootHound]({{% ref "privilege-escalation-linux.md#roothound" %}}): parse the LinPEAS output visual graph
     - [`pspy`: process monitor]({{% ref "privilege-escalation-linux.md#pspy" %}})
+    - `./lse.sh -i -l1`
 
 4. [ ] [Hunt for credentials]({{% ref "finding-creds.md#linux" %}}): env, history, config files (`/opt`, web app configs), logs.

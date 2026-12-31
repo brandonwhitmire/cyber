@@ -29,18 +29,18 @@ sudo nmap -n -Pn -sU --top-ports 100 -sV --version-all -sC --open -vvv --stats-e
 
 ```bash
 # ARP (default behavior)
-sudo nmap -sn -PR --send-eth -n -v -oA host_discovery_simple <TARGET>
+sudo nmap -sn -PR --send-eth -n -v -oA "host_discovery_simple_<TARGET>" <TARGET>
 
 # Basic host discovery
-sudo nmap --open -oA host_discovery_simple <TARGET>
+sudo nmap --open -oA "host_discovery_simple_<TARGET>" <TARGET>
 
 # Optimized for labs (-T4 --max-rtt-timeout 150ms --min-parallelism 100 --min-rate 1000 --max-retries 1)
-sudo nmap -n -sn -v --stats-every 30s -PS445,80,443,3389,135,5985,22,8080,111 -oA host_discovery_lab -T4 --max-rtt-timeout 150ms --min-parallelism 100 --min-rate 1000 --max-retries 1 <TARGET>
+sudo nmap -n -sn -v --stats-every 30s -PS445,80,443,3389,135,5985,22,8080,111 -oA "host_discovery_lab_<TARGET>" -T4 --max-rtt-timeout 150ms --min-parallelism 100 --min-rate 1000 --max-retries 1 <TARGET>
 
 # Find live hosts + extract to list
-sudo nmap -n -sn --reason -oA host_disc <TARGET>
-grep 'Status: Up' host_disc.gnmap | awk '{print $2}' | tee live_hosts.txt
-awk '/Up$/{print $2}' host_disc.gnmap > live_hosts.txt
+sudo nmap -n -sn --reason -oA "host_disc_<TARGET>" <TARGET>
+grep 'Status: Up' host_disc_<TARGET>.gnmap | awk '{print $2}' | tee "live_hosts_<TARGET>.txt"
+awk '/Up$/{print $2}' host_disc_<TARGET>.gnmap > "live_hosts_<TARGET>.txt"
 ```
 
 For "ghost hosts" consider: `-PU137,138,161,53,67,123,500,4500` to discover via UDP (though very slow)
@@ -49,7 +49,7 @@ For "ghost hosts" consider: `-PU137,138,161,53,67,123,500,4500` to discover via 
 
 ```bash
 # Scan top 1000 ports
-sudo nmap -n -Pn -sS -sV -sC --reason --top-ports=1000 -oA host_disc_live <TARGET>
+sudo nmap -n -Pn -sS -sV -sC --reason --top-ports=1000 -oA "host_disc_live_<TARGET>" <TARGET>
 ```
 
 #### All Ports
@@ -63,15 +63,15 @@ Full TCP + UDP coverage for thorough host enumeration.
 
 ```bash
 # RustScan (-sT)
-rustscan -a <TARGET> --ulimit 5000 -- -sV -sC -v --stats-every 30s -oA rustscan_all_tcp
+rustscan -a <TARGET> --ulimit 5000 -- -sV -sC -v --stats-every 30s -oA "rustscan_all_tcp_<TARGET>"
 
 # Masscan (-sS) + Nmap: large networks
-sudo masscan --rate 1000 -p1-65535 <TARGET> -oL masscan.txt -e <INTERFACE>
-PORTS=$(awk '/open/ {print $3}' masscan.txt | sort -u | paste -sd, -)
-sudo nmap --stats-every 30s -sS -sV -sC -v -p$PORTS -oA masscan_nmap_all_tcp <TARGET>
+sudo masscan --rate 1000 -p1-65535 <TARGET> -oL "masscan_<TARGET>.txt" -e <INTERFACE>
+PORTS=$(awk '/open/ {print $3}' "masscan_<TARGET>.txt" | sort -u | paste -sd, -)
+sudo nmap --stats-every 30s -sS -sV -sC -v -p$PORTS -oA "masscan_nmap_all_tcp_<TARGET>" <TARGET>
 
 # nmap only
-sudo nmap -n -Pn -sS -p- --stats-every 30s -oA nmap_all_tcp <TARGET>
+sudo nmap -n -Pn -sS -p- --stats-every 30s -oA "nmap_all_tcp_<TARGET>" <TARGET>
 ```
 
 ##### UDP
@@ -81,10 +81,10 @@ sudo nmap -n -Pn -sS -p- --stats-every 30s -oA nmap_all_tcp <TARGET>
 **NOTE: scan UDP with both `udpx` and `nmap`!!!**
 ```bash
 # Max 128 conns, max wait 1000ms
-./udpx -c 128 -w 1000 -o udpx_results.json -t <TARGET>
+./udpx -c 128 -w 1000 -o "udpx_<TARGET>.json" -t <TARGET>
 
 # Top 100 (full UDP -p- ports UDP is way too slow)
-sudo nmap -n -Pn -sU --top-ports 100 -sV -sC --open -vvv --stats-every 30s -oA nmap_top100_udp <TARGET>
+sudo nmap -n -Pn -sU --top-ports 100 -sV -sC --open -vvv --stats-every 30s -oA "nmap_top100_udp_<TARGET>" <TARGET>
 ```
 
 ### Service Scanning
@@ -108,7 +108,7 @@ sudo ./nmap -n -sS -p21,22,23,53,80,135,139,389,443,445,1433,3389,5985,5986,8080
 
 **Full Port Scan**
 ```bash
-sudo ./nmap -p- -sS -Pn -n -T4 --min-rate 5000 -oN nmap_allports.txt --stats-every 30s -vvv <TARGET>
+sudo ./nmap -p- -sS -Pn -n -T4 --min-rate 5000 -oN "nmap_allports_<TARGET>.txt" --stats-every 30s -vvv <TARGET>
 ```
 
 ### Nmap Scripting Engine (NSE)
@@ -133,7 +133,7 @@ The Nmap Scripting Engine (NSE) extends Nmap's functionality with custom scripts
 
 ```bash
 # --script-trace : trace script scans
-nmap -p 80 --script http-put --script-args http-put.url='/dav/shell.php',http-put.file='./shell.php' -oA nmap_http_put <TARGET>
+nmap -p 80 --script http-put --script-args http-put.url='/dav/shell.php',http-put.file='./shell.php' -oA "nmap_http_put_<TARGET>" <TARGET>
 ```
 
 ##### Script Categories
