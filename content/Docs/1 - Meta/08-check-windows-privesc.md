@@ -17,6 +17,18 @@ title = "08 - Check - Windows Privilege Escalation"
 
 ---
 
+# Top 6 (in order)
+
+
+1) writable service/process binaries
+2) unquoted service paths
+3) scheduled tasks
+4) writable dirs in PATH
+5) AlwaysInstallElevated
+6) stored creds (cmdkey/Credential Manager/unattend files)
+
+---
+
 1. [ ] Manual comands
     - `whoami /all`
     - [Manual Survey]({{% ref "privilege-escalation-windows.md#manual-survey" %}})
