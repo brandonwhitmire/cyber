@@ -37,6 +37,6 @@ title = "07 - Check - Linux Privilege Escalation"
     - [LinPEAS]({{% ref "privilege-escalation-linux.md#linpeas" %}})
         - [RootHound]({{% ref "privilege-escalation-linux.md#roothound" %}}): parse the LinPEAS output visual graph
     - [`pspy`: process monitor]({{% ref "privilege-escalation-linux.md#pspy" %}})
-    - `./lse.sh -i -l1`
+    - `./lse.sh -i -l1 2>&1 | tee "/tmp/lse_<TARGET>.txt"`
 
 4. [ ] [Hunt for credentials]({{% ref "finding-creds.md#linux" %}}): env, history, config files (`/opt`, web app configs), logs.
