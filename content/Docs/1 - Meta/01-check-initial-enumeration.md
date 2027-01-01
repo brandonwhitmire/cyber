@@ -11,7 +11,7 @@ title = "01 - Check - Initial Enumeration"
 pushd /usr/share/wordlists/ && sudo gunzip rockyou.txt.gz ; popd
 # System update and install some packages
 sudo apt update -y
-sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt install -y --fix-missing flameshot ripgrep sshpass golang pocl-opencl-icd ntpsec-ntpdate autorecon penelope bloodyad docker.io docker-compose rustscan obsidian
+sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt install -y --fix-missing flameshot ripgrep sshpass golang pocl-opencl-icd ntpsec-ntpdate autorecon penelope bloodyad docker.io docker-compose rustscan obsidian seclists curl dnsrecon enum4linux feroxbuster gobuster impacket-scripts nbtscan nikto nmap onesixtyone oscanner redis-tools smbclient smbmap snmp sslscan sipvicious tnscmd10g whatweb
 sudo apt autoremove -y
 # Update locate DB
 sudo updatedb
@@ -55,7 +55,7 @@ git clone https://github.com/brandonwhitmire/cyber-tools.git $HOME/cyber-tools
     - [ICMP sweep ping or fping]({{% ref "scanning.md#ping-sweep" %}})
 
 3. [ ] [NMAP All Ports (TCP + UDP)]({{% ref "nmap.md#quickstart" %}})
-    - `autorecon <TARGET>`
+    - `autorecon --target-timeout 15 --output autorecon <TARGET>`
 
 4. [ ] Check for vulnerabilities in discovered services / service versions.
     - Search ExploitDB: `searchsploit --nmap <NMAP_XML>`
