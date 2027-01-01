@@ -16,7 +16,7 @@ title = "🌐 MySQL: TCP 3306"
 - Cheatsheet: https://devhints.io/mysql
 
 ```bash
-mysql --user=<USER> --password=<PASSWORD> --skip-ssl --skip-ssl-verify-server-cert --host=<TARGET> --port=<PORT>
+mysql --user=<USER> --password='<PASSWORD>' --skip-ssl --skip-ssl-verify-server-cert --host=<TARGET> --port=<PORT>
 ```
 
 ```sql

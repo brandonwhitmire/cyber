@@ -20,7 +20,6 @@ nxc ftp <TARGET> --ls
 
 **Download ALL files (anonymous creds)**
 ```bash
-sudo apt install -y lftp
 mkdir -p ~/my_data/ftp_files && cd ~/my_data/ftp_files
 lftp -e "set ssl:verify-certificate no;set ftp:list-options -a; mirror -c; bye" ftp://anonymous:anonymous@<TARGET>
 ```

