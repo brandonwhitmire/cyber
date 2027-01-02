@@ -19,7 +19,7 @@ title = "Nmap"
 
 ```bash
 # TCP All Ports + UDP
-sudo nmap -n -Pn -sS -p- -sV -sC --open --stats-every 30s -vvv -oA "nmap_all_tcp_<TARGET>" <TARGET> ; tools/udpx -c 128 -w 1000 -o "udpx_<TARGET>.json" <TARGET>
+sudo nmap -n -Pn -sS -p- -sV -sC --open --stats-every 30s -vvv -oA "nmap_all_tcp_<TARGET>" <TARGET> ; ../tools/udpx -c 128 -w 1000 -o "udpx_<TARGET>.json" <TARGET>
 
 # UDP Top 100
 sudo nmap -n -Pn -sU --top-ports 100 -sV --version-all -sC --open -vvv --stats-every 30s -oA "nmap_top100_udp_<TARGET>" <TARGET>

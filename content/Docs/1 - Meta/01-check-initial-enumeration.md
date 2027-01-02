@@ -55,8 +55,8 @@ git clone https://github.com/brandonwhitmire/cyber-tools.git $HOME/cyber-tools
     - [ICMP sweep ping or fping]({{% ref "scanning.md#ping-sweep" %}})
 
 3. [ ] [NMAP All Ports (TCP + UDP)]({{% ref "nmap.md#quickstart" %}})
-    - `autorecon --verbose --target-timeout 15 --timeout 45 --exclude-tags top-100-udp-ports --nmap-append "--min-rate 2000 --min-parallelism 100" --output autorecon <TARGET>`
-        - `kill` any long hanging `autorecon` processes
+    - `autorecon --verbose --target-timeout 20 --timeout 20 --exclude-tags top-100-udp-ports --nmap-append "--min-rate 2000 --min-parallelism 100" --output autorecon <TARGET>`
+        - `kill` any long-hanging child processes of `autorecon`
 
 4. [ ] Check for vulnerabilities in discovered services / service versions.
     - Search ExploitDB: `searchsploit --nmap <NMAP_XML>`
